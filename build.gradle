@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = 'dev.duran.smoothterrain'
+base.archivesName = 'smoothterrain-neoforge-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+            if (project.hasProperty('smoke')) {
+                systemProperty 'smoothterrain.smoke', 'true'
+            }
+        }
+    }
+    mods {
+        smoothterrain { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test { useJUnitPlatform() }
+
+processResources {
+    def props = [mod_version: mod_version]
+    inputs.properties props
+    from('src/main/templates') { expand props }
+}
