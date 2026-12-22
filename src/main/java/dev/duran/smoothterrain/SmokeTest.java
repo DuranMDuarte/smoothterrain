@@ -18,8 +18,8 @@ final class SmokeTest {
     static void onServerStarted(ServerStartedEvent event) {
         ServerLevel level = event.getServer().overworld();
         int y = 200;
-        for (int x = -2; x <= 6; x++) {
-            for (int z = -2; z <= 2; z++) {
+        for (int x = -8; x <= 10; x++) {
+            for (int z = -8; z <= 8; z++) {
                 BlockState stone = Blocks.STONE.defaultBlockState();
                 level.setBlockAndUpdate(new BlockPos(x, y - 1, z), stone);
                 if (x >= 3) level.setBlockAndUpdate(new BlockPos(x, y, z), stone);
@@ -30,11 +30,11 @@ final class SmokeTest {
         new Smoother(level).smooth(-16, -16);
         new Smoother(level).smooth(-16, 0);
         FakePlayer player = FakePlayerFactory.getMinecraft(level);
-        player.setPos(0.5, y, 0.5);
+        player.setPos(-3.5, y, 0.5);
         player.setOnGround(true);
         double highest = y;
         double biggestRise = 0;
-        for (int tick = 0; tick < 100 && player.getX() < 4.5; tick++) {
+        for (int tick = 0; tick < 300 && player.getX() < 4.5; tick++) {
             double before = player.getY();
             player.move(MoverType.SELF, new Vec3(0.05, -0.08, 0));
             biggestRise = Math.max(biggestRise, player.getY() - before);
