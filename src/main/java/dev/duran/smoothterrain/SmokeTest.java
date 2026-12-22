@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -24,6 +25,10 @@ final class SmokeTest {
                 if (x >= 3) level.setBlockAndUpdate(new BlockPos(x, y, z), stone);
             }
         }
+        new Smoother(level).smooth(0, -16);
+        new Smoother(level).smooth(0, 0);
+        new Smoother(level).smooth(-16, -16);
+        new Smoother(level).smooth(-16, 0);
         FakePlayer player = FakePlayerFactory.getMinecraft(level);
         player.setPos(0.5, y, 0.5);
         player.setOnGround(true);
@@ -38,6 +43,23 @@ final class SmokeTest {
         boolean passed = Math.abs(highest - (y + 1)) < 0.001 && biggestRise < 0.13;
         System.out.println("SMOKE " + (passed ? "PASS" : "FAIL") + " x=" + player.getX()
                 + " height=" + (highest - y) + " biggestRise=" + biggestRise);
+        int generated = countGeneratedLayers(level);
+        System.out.println("SMOKE WORLDGEN " + (generated > 0 ? "PASS" : "FAIL") + " layers=" + generated);
         event.getServer().halt(false);
+    }
+
+    /** Generates fresh chunks far from spawn and counts the layer blocks world generation left there. */
+    private static int countGeneratedLayers(ServerLevel level) {
+        int count = 0;
+        for (int cx = 100; cx < 108; cx++) {
+            for (int cz = 100; cz < 108; cz++) {
+                for (LevelChunkSection section : level.getChunk(cx, cz).getSections()) {
+                    for (int i = 0; i < 4096; i++) {
+                        if (section.getBlockState(i & 15, i >> 8, i >> 4 & 15).getBlock() instanceof LayerBlock) count++;
+                    }
+                }
+            }
+        }
+        return count;
     }
 }

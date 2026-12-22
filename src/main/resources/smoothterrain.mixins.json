@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.duran.smoothterrain.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": ["BlockStateBaseMixin"],
-  "injectors": { "defaultRequire": 1 }
-}

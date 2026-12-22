@@ -10,6 +10,8 @@ public class SmoothTerrain {
     public static final String ID = "smoothterrain";
 
     public SmoothTerrain(IEventBus modBus) {
+        ModContent.register(modBus);
+        NeoForge.EVENT_BUS.addListener(SmoothCommand::register);
         if (FMLEnvironment.dist.isClient()) {
             dev.duran.smoothterrain.client.ClientSetup.init(modBus);
         }

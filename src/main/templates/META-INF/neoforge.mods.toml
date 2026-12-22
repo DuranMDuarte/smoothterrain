@@ -6,10 +6,8 @@ license="All Rights Reserved"
 modId="smoothterrain"
 version="${mod_version}"
 displayName="Smooth Terrain VR"
-description="Walkable ramps with 1-pixel steps on natural terrain, for comfortable movement in VR."
+description="Generates terrain smoothed with carpet-thin layers, for comfortable walking in VR."
 
-[[mixins]]
-config="smoothterrain.mixins.json"
 
 [[dependencies.smoothterrain]]
 modId="neoforge"

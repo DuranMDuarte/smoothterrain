@@ -16,9 +16,10 @@ jobs:
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf 'level-type=minecraft\\:flat\nonline-mode=false\n' > run/server.properties
+          printf 'level-seed=42\nonline-mode=false\n' > run/server.properties
           timeout 600 gradle runServer -Psmoke --no-daemon | tee smoke.log
           grep "SMOKE PASS" smoke.log
+          grep "SMOKE WORLDGEN PASS" smoke.log
       - uses: actions/upload-artifact@v4
         with:
           name: smoothterrain-mod
