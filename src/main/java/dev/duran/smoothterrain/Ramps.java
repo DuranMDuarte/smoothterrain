@@ -52,7 +52,7 @@ public final class Ramps {
     private static boolean isFree(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (!state.getFluidState().isEmpty()) return false;
-        return state.isAir() || state.canBeReplaced() || state.getBlock().hasCollision == false;
+        return state.isAir() || state.canBeReplaced() || state.getCollisionShape(level, pos).isEmpty();
     }
 
     public static VoxelShape shape(int mask) {
